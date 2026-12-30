@@ -14,13 +14,21 @@ Phillip_AI_SKill/
 ├── .agents/
 │   └── skills.json                    # Tự động đăng ký toàn bộ skills/* cho Antigravity
 └── skills/
-    └── fb-ads-shopee-aff/             # Skill độc lập: Facebook Ads cho Shopee Affiliate
-        ├── SKILL.md                   # Hướng dẫn lõi & điều phối luồng làm việc
-        └── references/                # Tài liệu chuyên sâu (chỉ nạp khi cần)
-            ├── audit-checks-scoring.md
-            ├── shopee-aff-tracking.md
-            ├── copy-creative-policy.md
-            └── mcp-playbook.md
+    ├── fb-ads-shopee-aff/             # Skill độc lập: Facebook Ads cho Shopee Affiliate
+    │   ├── SKILL.md                   # Hướng dẫn lõi & điều phối luồng làm việc
+    │   └── references/                # Tài liệu chuyên sâu (chỉ nạp khi cần)
+    │       ├── audit-checks-scoring.md
+    │       ├── shopee-aff-tracking.md
+    │       ├── copy-creative-policy.md
+    │       └── mcp-playbook.md
+    └── shopee-product-research/       # Skill độc lập: Nghiên cứu & chọn sản phẩm thắng Shopee
+        ├── SKILL.md                   # Nguyên tắc cứng (luôn hỏi ngành hàng), router 4 luồng
+        ├── references/                # Tài liệu chuyên sâu (chỉ nạp khi cần)
+        │   ├── shopeeanalytics-playbook.md
+        │   ├── scoring-and-filters.md
+        │   └── breakeven-unit-economics.md
+        └── scripts/
+            └── score_products.py      # Script chấm điểm & tính biên hòa vốn (Paid Ads & Organic)
 ```
 
 ---
@@ -30,6 +38,7 @@ Phillip_AI_SKill/
 | Skill | Mục đích | Đường dẫn | Trạng thái |
 |---|---|---|---|
 | **`fb-ads-shopee-aff`** | Tạo, kiểm toán (46 check + Health Score), tối ưu ngân sách/creative, viết Ad Copy + kịch bản Video 9:16 + lọc chính sách Meta, và chạy chiến dịch trực tiếp qua **Meta Ads MCP** cho **Shopee Affiliate** | [`skills/fb-ads-shopee-aff/SKILL.md`](skills/fb-ads-shopee-aff/SKILL.md) | Sẵn sàng |
+| **`shopee-product-research`** | Lọc, chấm điểm (0–100) & chọn sản phẩm thắng trên Shopee cho cả **Paid Ads (FB Ads)** và **Organic (Reels / Shopee Video)** — khai thác **ShopeeAnalytics.com**, lọc Shop Mall/Yêu Thích+, chống buff đơn ảo, chấm điểm hiệu ứng hình ảnh quay Video 9:16, tính sẵn biên hòa vốn bằng script Python và bàn giao Brief sang `fb-ads-shopee-aff` | [`skills/shopee-product-research/SKILL.md`](skills/shopee-product-research/SKILL.md) | Sẵn sàng |
 
 ---
 
@@ -37,7 +46,7 @@ Phillip_AI_SKill/
 
 Khi bạn muốn mở rộng thêm các skill độc lập trong `skills/`, có thể thêm theo thứ tự ưu tiên sau:
 
-1. `shopee-product-research` — Lọc & chọn sản phẩm thắng trên Shopee (hoa hồng XTRA cao, Shop Mall/Yêu Thích+, đánh giá tốt, có hiệu ứng hình ảnh mạnh để quay video, tính sẵn biên hòa vốn).
+1. ~~`shopee-product-research`~~ *(Đã hoàn thành — xem bảng trên)*
 2. `short-video-script-factory` — Chuyên sản xuất hàng loạt kịch bản video ngắn 9:16 (3–5 biến thể Hook 0–3s cho cùng 1 sản phẩm, shotlist quay tại nhà, checklist dựng CapCut/Reels) giúp thay creative nhanh khi gặp Ad Fatigue.
 3. `bridge-page-builder` — Tạo trang đệm (Pre-lander / Review Page / Mini-store 1 màn hình) tốc độ cao có gắn sẵn Meta Pixel + CAPI + nút chuyển tiếp tự động mang theo UTM & Shopee SubID.
 4. `shopee-aff-pnl-tracker` — Đối chiếu tự động chi phí Ads Manager vs báo cáo đơn hàng theo SubID từ Shopee Affiliate Portal để tính lãi/lỗ ròng thực tế (có trừ tỷ lệ hủy/hoàn đơn).
