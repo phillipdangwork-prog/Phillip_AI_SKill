@@ -16,10 +16,7 @@ metadata:
   category: paid-media
   domain: meta-ads-shopee-affiliate
   language: vi
-  sources:
-    - kostja94/marketing-skills (meta-ads)
-    - dgtldept/claude-marketing (facebook-ads)
-    - sepivip/meta-ads-skill (meta-ads-mcp)
+  sources: "kostja94/marketing-skills (meta-ads), dgtldept/claude-marketing (facebook-ads), sepivip/meta-ads-skill (meta-ads-mcp)"
 ---
 
 # Facebook Ads cho Shopee Affiliate (Audit · Creative · Policy · MCP Launch)
