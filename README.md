@@ -36,6 +36,13 @@ Phillip_AI_SKill/
     ├── meta-fanpage-warmup-ops/       # Skill độc lập: Nuôi Fanpage, Botcake, chống hạn chế
     │   ├── SKILL.md
     │   └── references/
+    ├── executive-report-gdocs/        # Skill độc lập: Báo cáo Google Docs 2 phút cho Sếp
+    │   ├── SKILL.md                   # Quy tắc viết 8 phần, bảo mật chia sẻ & router 4 luồng
+    │   ├── references/                # Tài liệu chuyên sâu (chỉ nạp khi cần)
+    │   │   ├── report-templates-and-tone.md
+    │   │   └── gdocs-styling-playbook.md
+    │   └── scripts/
+    │       └── build_report_batch.py  # Script đọc JSON từ Skill 1 & dựng Markdown/HTML/Docs batchUpdate
     ├── bridge-page-builder/           # Skill độc lập: Tạo trang đệm AFF Shopee tốc độ cao
     │   ├── SKILL.md                   # Nguyên tắc 1 chạm, Meta Policy, router 4 luồng & Handoff
     │   ├── references/                # Tài liệu chuyên sâu (chỉ nạp khi cần)
@@ -69,6 +76,7 @@ Phillip_AI_SKill/
 | **`short-video-script-factory`** | Sản xuất hàng loạt kịch bản video ngắn `9:16` (**3–5 biến thể Hook 0–3s** chuẩn Meta Andromeda ghép chung thân bài) trị **Ad Fatigue** — hỗ trợ quay **POV giấu mặt (tay + sản phẩm)** & **UGC lộ mặt**, tối ưu nhịp đọc **Giọng thật & AI TTS/CapCut Voice**, gom Shotlist quay 1 buổi, checklist dựng CapCut + Safe Zone và lọc chính sách **FB/IG Reels · Shopee Video · TikTok** kèm mã `sub_id3` | [`skills/short-video-script-factory/SKILL.md`](skills/short-video-script-factory/SKILL.md) | Sẵn sàng |
 | **`shopee-aff-pnl-tracker`** | Đối chiếu chi phí Meta Ads với đơn/hoa hồng Shopee Affiliate theo **SubID** để tính **Lãi/Lỗ ròng thực tế** (trừ dự phòng hủy/hoàn, VAT Ads, thuế TNCN), gắn nhãn SCALE / THEO DÕI / CẮT LỖ, bắt rò rỉ đơn không SubID; kèm script `reconcile_pnl.py` | [`skills/shopee-aff-pnl-tracker/SKILL.md`](skills/shopee-aff-pnl-tracker/SKILL.md) | Sẵn sàng |
 | **`meta-fanpage-warmup-ops`** | Lập & nuôi ấm Fanpage 7 ngày, seeding comment, chatbot miễn phí **Botcake.io** (trả lời comment xoay vòng + Inbox gửi link Bridge Page gắn SubID), vệ sinh tài khoản 3 tầng chống hạn chế quảng cáo | [`skills/meta-fanpage-warmup-ops/SKILL.md`](skills/meta-fanpage-warmup-ops/SKILL.md) | Sẵn sàng |
+| **`executive-report-gdocs`** | Chuyển số liệu P&L (`shopee-aff-pnl-tracker`), kết quả test sản phẩm và audit quảng cáo thành **báo cáo Google Docs 2 phút cho Sếp** đủ 8 phần (Tóm tắt nhanh, Đèn tín hiệu 🟢/🟡/🔴, Bảng KPI, Bảng chi tiết tô màu, Giải thích bằng lời thường, Kế hoạch 3 mốc, Rủi ro dữ liệu, Từ điển thuật ngữ); hỗ trợ cập nhật tab hằng tuần, bảo mật không share công khai; kèm script `build_report_batch.py` | [`skills/executive-report-gdocs/SKILL.md`](skills/executive-report-gdocs/SKILL.md) | Sẵn sàng |
 
 ---
 
@@ -81,7 +89,7 @@ Khi bạn muốn mở rộng thêm các skill độc lập trong `skills/`, có 
 3. ~~`bridge-page-builder`~~ *(Đã hoàn thành — xem bảng trên)*
 4. ~~`shopee-aff-pnl-tracker`~~ *(Đã hoàn thành — xem bảng trên)*
 5. ~~`meta-fanpage-warmup-ops`~~ *(Đã hoàn thành — xem bảng trên)*
-6. `executive-report-gdocs` — Báo cáo Google Docs có phần giải thích dễ hiểu cho Sếp *(sắp làm)*.
+6. ~~`executive-report-gdocs`~~ *(Đã hoàn thành — xem bảng trên)*
 
 ---
 
