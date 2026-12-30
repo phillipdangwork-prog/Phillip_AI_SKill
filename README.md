@@ -29,6 +29,13 @@ Phillip_AI_SKill/
     │   │   └── breakeven-unit-economics.md
     │   └── scripts/
     │       └── score_products.py      # Script chấm điểm & tính biên hòa vốn (Paid Ads & Organic)
+    ├── shopee-aff-pnl-tracker/        # Skill độc lập: Đối soát lãi/lỗ ròng theo SubID
+    │   ├── SKILL.md
+    │   ├── references/
+    │   └── scripts/reconcile_pnl.py
+    ├── meta-fanpage-warmup-ops/       # Skill độc lập: Nuôi Fanpage, Botcake, chống hạn chế
+    │   ├── SKILL.md
+    │   └── references/
     ├── bridge-page-builder/           # Skill độc lập: Tạo trang đệm AFF Shopee tốc độ cao
     │   ├── SKILL.md                   # Nguyên tắc 1 chạm, Meta Policy, router 4 luồng & Handoff
     │   ├── references/                # Tài liệu chuyên sâu (chỉ nạp khi cần)
@@ -60,6 +67,8 @@ Phillip_AI_SKill/
 | **`shopee-product-research`** | Lọc, chấm điểm (0–100) & chọn sản phẩm thắng trên Shopee cho cả **Paid Ads (FB Ads)** và **Organic (Reels / Shopee Video)** — khai thác **ShopeeAnalytics.com**, lọc Shop Mall/Yêu Thích+, chống buff đơn ảo, chấm điểm hiệu ứng hình ảnh quay Video 9:16, tính sẵn biên hòa vốn bằng script Python và bàn giao Brief sang `fb-ads-shopee-aff` | [`skills/shopee-product-research/SKILL.md`](skills/shopee-product-research/SKILL.md) | Sẵn sàng |
 | **`bridge-page-builder`** | Tạo trang đệm (**Pre-lander 1 màn hình / Review Page / Mini-store**) tốc độ cao (<50KB) mặc định **1 chạm chuyển thẳng Shopee** (tùy chọn mini-form voucher), gắn sẵn **Meta Pixel + CAPI** song song (dedup `event_id`, EMQ ≥ 8.0) + tự động truyền **UTM → Shopee SubID**, tối ưu deploy miễn phí lên **Cloudflare Pages** kèm script sinh code & audit trước khi chạy Ads | [`skills/bridge-page-builder/SKILL.md`](skills/bridge-page-builder/SKILL.md) | Sẵn sàng |
 | **`short-video-script-factory`** | Sản xuất hàng loạt kịch bản video ngắn `9:16` (**3–5 biến thể Hook 0–3s** chuẩn Meta Andromeda ghép chung thân bài) trị **Ad Fatigue** — hỗ trợ quay **POV giấu mặt (tay + sản phẩm)** & **UGC lộ mặt**, tối ưu nhịp đọc **Giọng thật & AI TTS/CapCut Voice**, gom Shotlist quay 1 buổi, checklist dựng CapCut + Safe Zone và lọc chính sách **FB/IG Reels · Shopee Video · TikTok** kèm mã `sub_id3` | [`skills/short-video-script-factory/SKILL.md`](skills/short-video-script-factory/SKILL.md) | Sẵn sàng |
+| **`shopee-aff-pnl-tracker`** | Đối chiếu chi phí Meta Ads với đơn/hoa hồng Shopee Affiliate theo **SubID** để tính **Lãi/Lỗ ròng thực tế** (trừ dự phòng hủy/hoàn, VAT Ads, thuế TNCN), gắn nhãn SCALE / THEO DÕI / CẮT LỖ, bắt rò rỉ đơn không SubID; kèm script `reconcile_pnl.py` | [`skills/shopee-aff-pnl-tracker/SKILL.md`](skills/shopee-aff-pnl-tracker/SKILL.md) | Sẵn sàng |
+| **`meta-fanpage-warmup-ops`** | Lập & nuôi ấm Fanpage 7 ngày, seeding comment, chatbot miễn phí **Botcake.io** (trả lời comment xoay vòng + Inbox gửi link Bridge Page gắn SubID), vệ sinh tài khoản 3 tầng chống hạn chế quảng cáo | [`skills/meta-fanpage-warmup-ops/SKILL.md`](skills/meta-fanpage-warmup-ops/SKILL.md) | Sẵn sàng |
 
 ---
 
@@ -70,8 +79,9 @@ Khi bạn muốn mở rộng thêm các skill độc lập trong `skills/`, có 
 1. ~~`shopee-product-research`~~ *(Đã hoàn thành — xem bảng trên)*
 2. ~~`short-video-script-factory`~~ *(Đã hoàn thành — xem bảng trên)*
 3. ~~`bridge-page-builder`~~ *(Đã hoàn thành — xem bảng trên)*
-4. `shopee-aff-pnl-tracker` — Đối chiếu tự động chi phí Ads Manager vs báo cáo đơn hàng theo SubID từ Shopee Affiliate Portal để tính lãi/lỗ ròng thực tế (có trừ tỷ lệ hủy/hoàn đơn).
-5. `meta-fanpage-warmup-ops` — Quy trình nuôi Fanpage, quản trị comment seeding, thiết lập kịch bản tự động trả lời comment/inbox gửi link Shopee và phòng tránh hạn chế tài khoản cho người mới.
+4. ~~`shopee-aff-pnl-tracker`~~ *(Đã hoàn thành — xem bảng trên)*
+5. ~~`meta-fanpage-warmup-ops`~~ *(Đã hoàn thành — xem bảng trên)*
+6. `executive-report-gdocs` — Báo cáo Google Docs có phần giải thích dễ hiểu cho Sếp *(sắp làm)*.
 
 ---
 
