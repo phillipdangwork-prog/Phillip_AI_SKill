@@ -14,7 +14,8 @@ Phillip_AI_SKill/
 ├── .agents/
 │   └── skills.json                    # Tự động đăng ký toàn bộ skills/* cho Antigravity
 ├── guides/                            # Mục hướng dẫn thực chiến bổ trợ (tách riêng khỏi skills/)
-│   └── paid-ads-test-vs-scale-bridge-page.md
+│   ├── paid-ads-test-vs-scale-bridge-page.md
+│   └── shopee-voucher-sources.md
 └── skills/
     ├── fb-ads-shopee-aff/             # Skill độc lập: Facebook Ads cho Shopee Affiliate
     │   ├── SKILL.md                   # Hướng dẫn lõi & điều phối luồng làm việc
@@ -89,6 +90,7 @@ Các tài liệu hướng dẫn áp dụng thực tế tách riêng khỏi mã n
 | Hướng dẫn | Nội dung chính | Đường dẫn |
 |---|---|---|
 | **Chọn luồng Paid Ads: Test nhanh vs Scale với Bridge Page** | Khi nào đi tắt qua **Botcake Inbox** hoặc **Direct Link `an_redir`** để test sản phẩm mới (200k–500k), và khi nào bật **`bridge-page-builder` + Cloudflare Pages** (Pixel/CAPI + SubID) để scale ngân sách | [`guides/paid-ads-test-vs-scale-bridge-page.md`](guides/paid-ads-test-vs-scale-bridge-page.md) |
+| **Cách lấy mã giảm giá Shopee Affiliate hợp lệ** | 4 nguồn lấy mã (Portal, Voucher Shop, xin mã độc quyền/MCN, Shopee Video) để gắn vào Botcake Inbox hoặc Bridge Page kèm 2 lưu ý tránh mất cookie và lỗi Ads | [`guides/shopee-voucher-sources.md`](guides/shopee-voucher-sources.md) |
 
 ---
 
