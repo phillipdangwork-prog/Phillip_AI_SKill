@@ -6,13 +6,15 @@ Kho lưu trữ cá nhân các **AI Skills** dạng module độc lập — gọn
 
 ## Cấu trúc thư mục
 
-Mỗi skill nằm trong **một thư mục độc lập** dưới `skills/<ten-skill>/`. Khi thêm skill mới, chỉ cần tạo thêm 1 thư mục riêng mà không ảnh hưởng hay làm rối các skill đã có.
+Mỗi skill nằm trong **một thư mục độc lập** dưới `skills/<ten-skill>/`. Các tài liệu hướng dẫn thực chiến bổ trợ nằm riêng trong thư mục `guides/`.
 
 ```text
 Phillip_AI_SKill/
 ├── README.md                          # Mục lục skill, workflow phối hợp & hướng dẫn thêm skill mới
 ├── .agents/
 │   └── skills.json                    # Tự động đăng ký toàn bộ skills/* cho Antigravity
+├── guides/                            # Mục hướng dẫn thực chiến bổ trợ (tách riêng khỏi skills/)
+│   └── paid-ads-test-vs-scale-bridge-page.md
 └── skills/
     ├── fb-ads-shopee-aff/             # Skill độc lập: Facebook Ads cho Shopee Affiliate
     │   ├── SKILL.md                   # Hướng dẫn lõi & điều phối luồng làm việc
@@ -80,6 +82,16 @@ Phillip_AI_SKill/
 
 ---
 
+## Hướng dẫn thực chiến (Guides)
+
+Các tài liệu hướng dẫn áp dụng thực tế tách riêng khỏi mã nguồn skill để tiện tra cứu nhanh:
+
+| Hướng dẫn | Nội dung chính | Đường dẫn |
+|---|---|---|
+| **Chọn luồng Paid Ads: Test nhanh vs Scale với Bridge Page** | Khi nào đi tắt qua **Botcake Inbox** hoặc **Direct Link `an_redir`** để test sản phẩm mới (200k–500k), và khi nào bật **`bridge-page-builder` + Cloudflare Pages** (Pixel/CAPI + SubID) để scale ngân sách | [`guides/paid-ads-test-vs-scale-bridge-page.md`](guides/paid-ads-test-vs-scale-bridge-page.md) |
+
+---
+
 ## Workflow Phối Hợp 7 Skill & Quy Trình Làm Shopee Affiliate (A–Z)
 
 Toàn bộ 7 skill trong kho được thiết kế như một **dây chuyền khép kín** theo chuẩn **dữ liệu đầu ra của bước trước bàn giao trực tiếp (Handoff) cho bước sau**, dùng chung một quy ước mã theo dõi `UTM ↔ sub_id1..5` (chỉ dùng dấu gạch dưới `_`, không dùng `-`).
@@ -135,7 +147,7 @@ flowchart TD
 
 #### Giai đoạn 2 — Dựng hạ tầng nhận traffic (chạy song song 2 skill)
 
-- **2A. Dựng Trang đệm tốc độ cao & Tracking (`bridge-page-builder`)**
+- **2A. Dựng Trang đệm tốc độ cao & Tracking (`bridge-page-builder`)** *(tùy chọn bỏ qua khi test nhanh — xem [Hướng dẫn Test vs Scale](guides/paid-ads-test-vs-scale-bridge-page.md))*
   - **Mục tiêu:** Đo lường chuẩn Meta Pixel + CAPI (`InitiateCheckout`, EMQ ≥ 8.0), truyền đủ `UTM → Shopee SubID` bằng link `an_redir` / Universal Link, không dính lỗi chính sách chuyển hướng tự động.
   - **Cách làm:** Nạp `Product Brief`, chạy `scripts/build_bridge_page.py` để sinh trang `<50KB` (mặc định 1 chạm chuyển thẳng Shopee), kèm Cloudflare Pages Function (`/functions/api/capi.js`) giấu token bảo mật, rồi deploy miễn phí lên **Cloudflare Pages** và kiểm tra qua Meta Test Events.
   - **Handoff:** Link trang đệm đã xác minh + cấu trúc `UTM → sub_id1..5`.
@@ -156,7 +168,7 @@ flowchart TD
 - **Mục tiêu:** Đẩy chiến dịch sạch chính sách, đúng cấu trúc chống Learning Limited & Audience Overlap, tối ưu sự kiện `InitiateCheckout`.
 - **Cách làm:**
   1. Viết Ad Copy sạch (không lỗi *Personal Attributes*, không cam kết quá đà) khớp với từng biến thể video `sub_id3`.
-  2. Gắn đầy đủ bộ `URL Parameters` dẫn về link `Bridge Page` từ Giai đoạn 2A.
+  2. Gắn đầy đủ bộ `URL Parameters` dẫn về link `Bridge Page` từ Giai đoạn 2A (hoặc link `an_redir` / Botcake nếu đang test nhanh).
   3. Tạo chiến dịch trên Ads Manager (qua **Meta Ads MCP** hoặc tay) ở trạng thái mặc định **`PAUSED`**, chạy checklist kiểm tra trước khi bật phân phối.
 - **Handoff:** Báo cáo CSV từ Meta Ads Manager (Chi phí, Hiển thị, Click, CTR, CPC, Frequency) theo từng chiến dịch / quảng cáo.
 
